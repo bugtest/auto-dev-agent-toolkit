@@ -1,0 +1,210 @@
+{
+  "project": "Task Management API",
+  "description": "A RESTful API for task management with user authentication",
+  "tasks": [
+    {
+      "id": 1,
+      "title": "项目初始化 - 前端",
+      "description": "初始化 Vue/Vite 项目并配置基础结构",
+      "steps": [
+        "创建 Vue/Vite 项目: npm create vite@latest frontend -- --template vue-ts",
+        "安装依赖: npm install vue-router@4 pinia axios",
+        "安装 Tailwind CSS: npm install -D tailwindcss postcss autoprefixer",
+        "初始化 Tailwind: npx tailwindcss init -p",
+        "配置 tailwind.config.js",
+        "创建基础文件夹结构: components/, views/, stores/, api/"
+      ],
+      "passes": false
+    },
+    {
+      "id": 2,
+      "title": "项目初始化 - 后端",
+      "description": "初始化 FastAPI 项目并配置数据库",
+      "steps": [
+        "创建 backend 目录",
+        "创建 requirements.txt (fastapi, uvicorn, sqlalchemy, pydantic, python-jose, passlib)",
+        "创建虚拟环境: python -m venv venv",
+        "激活虚拟环境并安装依赖",
+        "创建 main.py 入口文件",
+        "创建 config.py 配置文件",
+        "创建 database.py 数据库配置",
+        "创建 models.py 数据库模型"
+      ],
+      "passes": false
+    },
+    {
+      "id": 3,
+      "title": "数据库模型",
+      "description": "创建用户和任务的数据库模型",
+      "steps": [
+        "创建 User 模型 (id, email, password_hash, created_at)",
+        "创建 Task 模型 (id, user_id, title, description, status, created_at, updated_at)",
+        "设置外键关系",
+        "创建数据库迁移",
+        "测试数据库连接"
+      ],
+      "passes": false
+    },
+    {
+      "id": 4,
+      "title": "用户认证 API",
+      "description": "实现用户注册和登录 API",
+      "steps": [
+        "创建 Pydantic schemas (UserCreate, UserLogin, Token)",
+        "实现密码哈希和验证函数",
+        "创建注册 API: POST /api/auth/register",
+        "创建登录 API: POST /api/auth/login",
+        "实现 JWT token 生成和验证",
+        "创建获取当前用户 API: GET /api/auth/me",
+        "添加认证中间件"
+      ],
+      "passes": false
+    },
+    {
+      "id": 5,
+      "title": "任务 CRUD API",
+      "description": "实现任务的增删改查 API",
+      "steps": [
+        "创建 Task schemas (TaskCreate, TaskUpdate, TaskResponse)",
+        "创建任务列表 API: GET /api/tasks",
+        "创建任务详情 API: GET /api/tasks/{id}",
+        "创建任务 API: POST /api/tasks",
+        "更新任务 API: PATCH /api/tasks/{id}",
+        "删除任务 API: DELETE /api/tasks/{id}",
+        "添加用户权限验证"
+      ],
+      "passes": false
+    },
+    {
+      "id": 6,
+      "title": "前端路由配置",
+      "description": "配置 Vue Router 和路由守卫",
+      "steps": [
+        "创建路由配置文件",
+        "添加登录页路由: /login",
+        "添加注册页路由: /register",
+        "添加首页路由: /",
+        "添加任务列表页路由: /tasks",
+        "实现路由守卫检查登录状态",
+        "实现路由守卫验证 JWT token"
+      ],
+      "passes": false
+    },
+    {
+      "id": 7,
+      "title": "登录和注册页面",
+      "description": "实现用户登录和注册页面",
+      "steps": [
+        "创建 LoginView.vue 组件",
+        "创建 RegisterView.vue 组件",
+        "实现表单验证",
+        "调用登录 API",
+        "调用注册 API",
+        "处理登录/注册成功和失败",
+        "实现表单样式"
+      ],
+      "passes": false
+    },
+    {
+      "id": 8,
+      "title": "任务列表页面",
+      "description": "实现任务列表展示页面",
+      "steps": [
+        "创建 TaskListView.vue 组件",
+        "调用任务列表 API",
+        "展示任务列表",
+        "实现任务状态筛选",
+        "实现任务删除功能",
+        "实现分页功能",
+        "添加加载状态和错误处理"
+      ],
+      "passes": false
+    },
+    {
+      "id": 9,
+      "title": "任务创建/编辑页面",
+      "description": "实现任务创建和编辑功能",
+      "steps": [
+        "创建 TaskFormView.vue 组件",
+        "创建任务详情 API 调用函数",
+        "实现创建任务表单",
+        "实现编辑任务表单",
+        "添加表单验证",
+        "处理保存成功和失败",
+        "实现返回任务列表功能"
+      ],
+      "passes": false
+    },
+    {
+      "id": 10,
+      "title": "状态管理",
+      "description": "使用 Pinia 实现状态管理",
+      "steps": [
+        "创建 auth store",
+        "实现用户登录状态管理",
+        "实现 token 存储",
+        "创建 task store",
+        "实现任务列表状态管理",
+        "实现任务增删改查操作",
+        "添加持久化存储"
+      ],
+      "passes": false
+    },
+    {
+      "id": 11,
+      "title": "错误处理",
+      "description": "实现全局错误处理",
+      "steps": [
+        "创建错误页面组件",
+        "实现 API 错误拦截器",
+        "处理 401/403/404/500 错误",
+        "实现错误提示组件",
+        "添加重试机制",
+        "实现网络错误处理"
+      ],
+      "passes": false
+    },
+    {
+      "id": 12,
+      "title": "测试 - 后端",
+      "description": "编写后端单元测试",
+      "steps": [
+        "安装 pytest 和 pytest-asyncio",
+        "创建 tests 目录",
+        "编写用户认证测试",
+        "编写任务 CRUD 测试",
+        "编写 API 集成测试",
+        "运行所有测试确保通过"
+      ],
+      "passes": false
+    },
+    {
+      "id": 13,
+      "title": "测试 - 前端",
+      "description": "编写前端组件测试",
+      "steps": [
+        "配置 Vitest",
+        "编写登录组件测试",
+        "编写注册组件测试",
+        "编写任务列表组件测试",
+        "编写任务表单组件测试",
+        "运行所有测试确保通过"
+      ],
+      "passes": false
+    },
+    {
+      "id": 14,
+      "title": "部署配置",
+      "description": "配置项目部署",
+      "steps": [
+        "创建 Dockerfile (前端)",
+        "创建 Dockerfile (后端)",
+        "创建 docker-compose.yml",
+        "配置环境变量",
+        "配置 Nginx 反向代理",
+        "编写部署脚本"
+      ],
+      "passes": false
+    }
+  ]
+}
